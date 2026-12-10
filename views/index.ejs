@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Home</h1>
+    <% if (user) { %>
+        <p>Welcome, <%= user.username %></p>
+        <form action="/logout" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+        <h2>Folders</h2>
+        <a href="/folder/new">Add Folder</a>
+        <% folders.forEach(folder => { %>
+            <br>
+            <a href="/folder/<%= folder.id %>"><%= folder.name %></a>
+            <button><a href="/folder/edit/<%= folder.id %>">Edit Name</a></button>
+            <form action="/folder/delete/<%= folder.id %>" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        <% }) %>
+        <h2>Files</h2>
+        <a href="/file/new">Add File</a>
+        <% files.forEach(file => { %>
+            <br>
+            <a href="/file/<%= file.id %>"><%= file.name %></a>
+        <% }) %>
+    <% } else { %>
+        <a href="/sign-up">Sign up</a>
+        <a href="/login">Login</a>
+    <% } %>
+</body>
+</html>

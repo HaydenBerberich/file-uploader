@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1><%= folder.name %></h1>
+    <h2>Files</h2>
+    <a href="/file/new/<%= folder.id %>">Add File</a>
+    <% folder.files.forEach(file => { %>
+        <br>
+        <a href="/file/<%= file.id %>"><%= file.name %></a>
+    <% }) %>
+</body>
+</html>
